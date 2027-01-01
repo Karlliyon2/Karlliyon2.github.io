@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#CBBFFD">
-  <meta name="description" content="Clean-room MIT static recompilation port of Tears of the Kingdom 1.4.3 to native UWP x64 and Direct3D 12 UMA on Xbox Series X Dev Mode. No game files, keys, or prebuilt binaries are distributed.">
-  <title>TOTK Xbox UWP | Static Recompilation for Xbox Series X</title>
+  <meta name="theme-color" content="#B9E9D2">
+  <meta name="description" content="Free open-source port of Tears of the Kingdom 1.4.3 for Xbox Series X Dev Mode. Build your private Xbox app on Windows from your own legal game copy.">
+  <title>TOTK Xbox | Play on Xbox Series X</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23181614'/%3E%3Cpolygon points='16,7 24,22 8,22' fill='%23F7CF74'/%3E%3Ccircle cx='16' cy='18' r='2.6' fill='%23181614'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 </head>
 <body>
   <div class="announce" id="announce-bar">
-    <span data-i18n="announceText">Pre-Release v1.0.68.3 (.23): steady 1080p, 11,362 seed PSOs, Suspend/Resume in 64 to 180 ms.</span>
+    <span data-i18n="announceText">Pre-Release v1.0.66.25-pre: steady 1080p, smooth shaders, fast suspend and resume on Xbox Series X.</span>
     <a class="announce-link" href="#changelog" data-i18n="announceLink">See changelog</a>
     <button class="announce-close" id="announce-close" type="button" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -28,7 +29,7 @@
       <a class="brand" href="#top" aria-label="TOTK Xbox UWP home">
         <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="28" height="28" rx="8" fill="#181614"></rect>
-          <polygon points="16,7 24,22 8,22" fill="#F6C39B"></polygon>
+          <polygon points="16,7 24,22 8,22" fill="#F7CF74"></polygon>
           <circle cx="16" cy="18" r="2.6" fill="#181614"></circle>
         </svg>
         <span id="brand-name">TOTK Xbox UWP</span>
@@ -78,17 +79,17 @@
               <span class="line-brush" data-i18n="heroLine3">SERIES X</span>
             </h1>
 
-            <p class="hero-sub-strong" data-i18n="heroStrong">Static recompilation for Xbox Series X Dev Mode.</p>
-            <p class="hero-desc" data-i18n="heroDesc">Clean-room MIT port of Tears of the Kingdom 1.4.3 to native UWP x64 and Direct3D 12 UMA. No game files, keys, or prebuilt binaries are distributed.</p>
+            <p class="hero-sub-strong" data-i18n="heroStrong">Native Xbox Series X Dev Mode port.</p>
+            <p class="hero-desc" data-i18n="heroDesc">Play Tears of the Kingdom 1.4.3 on Xbox Series X using your own legal game copy. Free open-source project with no game files or keys hosted.</p>
 
             <div class="hero-actions">
-              <a class="btn btn-peach" id="hero-builder-btn" href="https://github.com/karlliyon2/totk-xbox-uwp/releases" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-peach" id="hero-builder-btn" href="https://github.com/karlliyon2/totk-xbox-uwp/releases/tag/v1.0.66.25-pre" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12"></path>
                   <path d="m7 10 5 5 5-5"></path>
                   <path d="M5 21h14"></path>
                 </svg>
-                <span data-i18n="heroCtaPrimary">Download Builder</span>
+                <span data-i18n="heroCtaPrimary">Download Pre-Release</span>
               </a>
               <a class="btn btn-white-violet" id="hero-source-link" href="https://github.com/karlliyon2/totk-xbox-uwp" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,11 +99,6 @@
                 <span data-i18n="heroCtaSecondary">Source on GitHub</span>
               </a>
             </div>
-
-            <div class="prompt-bar">
-              <code id="hero-usb-cmd">icacls "&lt;USB_DRIVE&gt;:\totk_data" /grant "*S-1-15-2-1:(OI)(CI)(RX)" /T</code>
-              <button class="btn btn-white btn-sm" id="hero-copy-cmd" type="button" data-i18n="copyBtn">Copy</button>
-            </div>
           </div>
 
           <!-- Layered 3-window product vignette -->
@@ -110,21 +106,21 @@
             <div class="stage-terminal" aria-hidden="true">
               <div class="win-bar">
                 <span class="win-dots"><i></i><i></i><i></i></span>
-                <span>TOTK-XBOX-BUILDER</span>
+                <span>TOTK-XBOX-SETUP</span>
               </div>
               <div class="term-body">
-                <div class="term-dim">$ totk-xbox-builder --mode game</div>
-                <div class="term-info">Extract base 1.0.0 + update 1.4.3</div>
-                <div class="term-ok">Lift 282,702 AArch64 funcs OK</div>
-                <div class="term-ok">Compile 21,522 DXIL shaders OK</div>
-                <div class="term-ok">Pack local totk.appx (0 errors)</div>
+                <div class="term-dim">$ totk-xbox-setup</div>
+                <div class="term-info">1. Select your legal game copy (1.0.0 + 1.4.3)</div>
+                <div class="term-ok">2. Prepare graphics shaders on PC</div>
+                <div class="term-ok">3. Build your private Xbox app</div>
+                <div class="term-ok">Ready to install on Xbox Dev Mode</div>
               </div>
             </div>
 
             <div class="stage-screen">
               <div class="win-bar win-bar-light">
                 <span class="win-dots"><i></i><i></i><i></i></span>
-                <span data-i18n="heroWinLabel">XBOX SERIES X / 1080P + FSR / 0.00 MS WAITS</span>
+                <span data-i18n="heroWinLabel">XBOX SERIES X / 1080P + 4K UPSCALE / SMOOTH PLAY</span>
               </div>
               <button class="stage-screen-btn" id="hero-shot-btn" type="button" aria-label="Inspect hero Xbox screenshot">
                 <img src="assets/hero.jpg" alt="TOTK Xbox UWP sunbeams forest running on Xbox Series X Dev Mode">
@@ -134,12 +130,12 @@
             <div class="stage-proof">
               <div class="stage-proof-title">
                 <span class="proof-dot" aria-hidden="true"></span>
-                <span data-i18n="heroProofTitle">Verified on real console</span>
+                <span data-i18n="heroProofTitle">Tested on real Xbox Series X</span>
               </div>
               <div class="stage-proof-stats tabular">
-                <span class="mini-chip mini-chip-mint">11,362 PSOs</span>
-                <span class="mini-chip mini-chip-amber">310.3 MiB RMin</span>
-                <span class="mini-chip mini-chip-lavender">0/7 Errors</span>
+                <span class="mini-chip mini-chip-mint">1080p + 4K Upscale</span>
+                <span class="mini-chip mini-chip-amber">No Shader Stutter</span>
+                <span class="mini-chip mini-chip-lavender">All 4 Abilities</span>
               </div>
             </div>
           </div>
@@ -153,8 +149,8 @@
               </svg>
             </span>
             <div>
-              <strong data-i18n="val1Title">100% Clean-Room MIT</strong>
-              <span data-i18n="val1Sub">Only source code and local builder tools are published.</span>
+              <strong data-i18n="val1Title">Free &amp; Open Source</strong>
+              <span data-i18n="val1Sub">No game files, keys, or paid builds are hosted here.</span>
             </div>
           </div>
           <div class="hero-val-item">
@@ -164,8 +160,8 @@
               </svg>
             </span>
             <div>
-              <strong data-i18n="val2Title">Zero shader stutter</strong>
-              <span data-i18n="val2Sub">Offline .dxilpack translation and 11,362 seed PSO keys.</span>
+              <strong data-i18n="val2Title">No Shader Stutter</strong>
+              <span data-i18n="val2Sub">Shaders are prepared ahead of time on your PC.</span>
             </div>
           </div>
           <div class="hero-val-item">
@@ -177,8 +173,8 @@
               </svg>
             </span>
             <div>
-              <strong data-i18n="val3Title">Local PC self-builder</strong>
-              <span data-i18n="val3Sub">Builds your private .appx from your own legal dump.</span>
+              <strong data-i18n="val3Title">Build On Your PC</strong>
+              <span data-i18n="val3Sub">Create your private Xbox app from your own game copy.</span>
             </div>
           </div>
         </div>
@@ -196,55 +192,55 @@
       <div class="container">
         <div class="band-header">
           <h2 class="display-font" data-i18n="featuresHeading">Everything built for Xbox</h2>
-          <p data-i18n="featuresSub">Engineered specifically around the 5,120 MiB UMA limit and SraKmd_arden driver.</p>
+          <p data-i18n="featuresSub">Tuned specifically for Xbox Series X Dev Mode memory limits and smooth TV play.</p>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card bento-mint">
             <div>
-              <h3 data-i18n="bento1Title">1080p steady + AMD FSR</h3>
-              <p data-i18n="bento1Desc">Clean 3D output scaled sharply to 4K TVs with zero FPS loss in the .23 candidate.</p>
+              <h3 data-i18n="bento1Title">Steady 1080p + 4K TV Upscaling</h3>
+              <p data-i18n="bento1Desc">Clean image scaled sharply to 4K TVs with no frame rate drop in the latest build.</p>
             </div>
             <div class="sticker tabular">
               <div class="sticker-row">
-                <span>Window Output</span>
-                <span>3840x2160</span>
+                <span>TV Output</span>
+                <span>4K (3840x2160)</span>
               </div>
               <div class="sticker-row">
-                <span>Pipeline Waits</span>
-                <span style="color:#2b7a40">0.00 ms</span>
+                <span>Shader Freezes</span>
+                <span style="color:#2b7a40">None</span>
               </div>
             </div>
           </article>
 
           <article class="bento-card bento-lavender bento-tall">
             <div>
-              <h3 data-i18n="bento2Title">11,362 seed PSOs and offline DXIL</h3>
-              <p data-i18n="bento2Desc">Shaders translate ahead of time on PC so Xbox avoids mid-game compilation freezes. Every seed record stores only hashes and API state.</p>
+              <h3 data-i18n="bento2Title">No Stutter While Playing</h3>
+              <p data-i18n="bento2Desc">Graphics shaders are prepared on your PC ahead of time, so the game does not freeze during exploration or combat.</p>
             </div>
             <div class="sticker">
               <div class="pipe-flow">
-                <div class="pipe-node"><span>Maxwell Shader</span><span>Local Dump</span></div>
-                <div class="pipe-node"><span>totk_xlate</span><span>SPIR-V</span></div>
-                <div class="pipe-node"><span>spirv_to_dxil</span><span>SM 6.4 + Warp32</span></div>
-                <div class="pipe-node"><span>TKD3DPSO v2</span><span>11,362 hashes</span></div>
+                <div class="pipe-node"><span>1. Your Copy</span><span>Local PC</span></div>
+                <div class="pipe-node"><span>2. Convert</span><span>On PC</span></div>
+                <div class="pipe-node"><span>3. Preload</span><span>Ready Cache</span></div>
+                <div class="pipe-node"><span>4. Play</span><span>Smooth on Xbox</span></div>
               </div>
             </div>
             <div class="chip-wrap tabular">
-              <span class="mini-chip">ThinLTO Runtime</span>
-              <span class="mini-chip">Hash-Only Seed</span>
+              <span class="mini-chip">No Stutter</span>
+              <span class="mini-chip">No Game Files Hosted</span>
             </div>
           </article>
 
           <article class="bento-card bento-amber">
             <div>
-              <h3 data-i18n="bento3Title">5,120 MiB UMA guard</h3>
-              <p data-i18n="bento3Desc">Active budget pacing and ThinLTO runtime keep memory headroom safe across sky, surface, and depths.</p>
+              <h3 data-i18n="bento3Title">Smart Memory Guard</h3>
+              <p data-i18n="bento3Desc">Keeps memory usage safely inside Xbox Dev Mode limits across sky islands, surface, and depths.</p>
             </div>
             <div class="sticker tabular">
               <div class="sticker-row">
-                <span>RMin Free UMA</span>
-                <span>310.3 MiB</span>
+                <span>Memory Headroom</span>
+                <span>Safe</span>
               </div>
               <div class="uma-track" aria-hidden="true">
                 <div class="uma-used"></div>
@@ -255,21 +251,21 @@
 
           <article class="bento-card bento-peach">
             <div>
-              <h3 data-i18n="bento4Title">Fast Suspend / Resume</h3>
-              <p data-i18n="bento4Desc">Recovers cleanly from Xbox Dev Mode suspend in 64 to 180 ms without losing session state.</p>
+              <h3 data-i18n="bento4Title">Fast Suspend and Resume</h3>
+              <p data-i18n="bento4Desc">Switch away and return to your session in under 0.2 seconds without losing progress.</p>
             </div>
             <div class="sticker tabular">
               <div class="sticker-row">
                 <span>Resume Time</span>
-                <span>64 - 180 ms</span>
+                <span>Under 0.2s</span>
               </div>
             </div>
           </article>
 
           <article class="bento-card bento-sky">
             <div>
-              <h3 data-i18n="bento5Title">Core abilities and 9-tab menu</h3>
-              <p data-i18n="bento5Desc">Ultrahand, Fuse, Recall, and Ascend restored via Mesa Warp32 lowering, paired with controller-first Dear ImGui controls.</p>
+              <h3 data-i18n="bento5Title">All 4 Abilities &amp; Controller Menu</h3>
+              <p data-i18n="bento5Desc">Ultrahand, Fuse, Recall, and Ascend all work on Xbox, plus a simple controller menu opened with View + Menu.</p>
             </div>
             <div class="chip-wrap">
               <span class="mini-chip mini-chip-sky">Ultrahand</span>
@@ -334,35 +330,31 @@
 
     <div class="wave-wrap" style="background: var(--bg);" aria-hidden="true">
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-        <path d="M0,34 C300,2 620,58 940,22 C1180,0 1320,38 1440,24 L1440,60 L0,60 Z" fill="#9BE0A7"></path>
+        <path d="M0,34 C300,2 620,58 940,22 C1180,0 1320,38 1440,24 L1440,60 L0,60 Z" fill="#BFE2FF"></path>
       </svg>
     </div>
 
-    <!-- Mint Builder Band -->
+    <!-- Download Band -->
     <section class="band mint-band" id="download">
       <div class="container">
         <div class="band-header">
-          <h2 class="display-font" data-i18n="downloadHeading">Local self-builder</h2>
-          <p data-i18n="downloadLead">Build your own UWP package locally from your legally dumped files. Zero copyrighted assets are hosted here.</p>
+          <h2 class="display-font" data-i18n="downloadHeading">Build &amp; Download</h2>
+          <p data-i18n="downloadLead">Build your own Xbox app locally on Windows from your legal game copy. Zero copyrighted files are hosted here.</p>
         </div>
 
         <div class="white-card">
           <div class="card-actions">
-            <a class="btn btn-peach" id="btn-download-builder" href="https://github.com/karlliyon2/totk-xbox-uwp/releases" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-peach" id="btn-download-builder" href="https://github.com/karlliyon2/totk-xbox-uwp/releases/tag/v1.0.66.25-pre" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12"></path>
                 <path d="m7 10 5 5 5-5"></path>
                 <path d="M5 21h14"></path>
               </svg>
-              <span data-i18n="btnDownloadBuilder">Download TOTK-Xbox-Builder.zip</span>
+              <span data-i18n="btnDownloadBuilder">Download Pre-Release (v1.0.66.25)</span>
             </a>
 
             <a class="btn btn-white" id="btn-browse-source" href="https://github.com/karlliyon2/totk-xbox-uwp" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="btnBrowseSource">Browse MIT source</span>
-            </a>
-
-            <a class="btn btn-white" id="btn-mesa-patches" href="https://github.com/karlliyon2/totk-xbox-uwp/tree/main/patches/mesa" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="btnMesaPatches">Mesa spirv_to_dxil patches</span>
+              <span data-i18n="btnBrowseSource">View Source on GitHub</span>
             </a>
           </div>
 
@@ -394,7 +386,7 @@
 
     <div class="wave-wrap" style="background: var(--mint);" aria-hidden="true">
       <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
-        <path d="M0,22 C340,52 720,0 1080,32 C1260,46 1380,18 1440,24 L1440,50 L0,50 Z" fill="#CBBFFD"></path>
+        <path d="M0,22 C340,52 720,0 1080,32 C1260,46 1380,18 1440,24 L1440,50 L0,50 Z" fill="#B9E9D2"></path>
       </svg>
     </div>
 
@@ -466,18 +458,18 @@
 
         <div class="credits-card">
           <div class="credit-row">
-            <span class="credit-label" data-i18n="creditAuthorsLabel">Xbox UWP and D3D12 Port</span>
+            <span class="credit-label" data-i18n="creditAuthorsLabel">Xbox Series X Port</span>
             <span class="credit-val" id="credit-authors">karlliyon2 &amp; Co-Developer</span>
           </div>
           <div class="credit-row">
-            <span class="credit-label" data-i18n="creditUpstreamLabel">Original Recompilation Base</span>
+            <span class="credit-label" data-i18n="creditUpstreamLabel">Original PC Port Base</span>
             <span class="credit-val">
               <a id="link-upstream" href="https://github.com/valentderah/totk-pc-recomp" target="_blank" rel="noopener noreferrer">valentderah/totk-pc-recomp (MIT)</a>
             </span>
           </div>
           <div class="credit-row">
-            <span class="credit-label" data-i18n="creditDepsLabel">Key Open-Source Libraries</span>
-            <span class="credit-val">Mesa spirv_to_dxil (MIT), AMD FidelityFX (MIT), Dear ImGui, hactool, Zstandard, libopus, libvpx</span>
+            <span class="credit-label" data-i18n="creditDepsLabel">Open-Source Tools</span>
+            <span class="credit-val">Mesa, AMD FidelityFX, Dear ImGui, hactool, Zstandard, libopus, libvpx</span>
           </div>
           <div class="credit-row">
             <span class="credit-label" data-i18n="creditCommunityLabel">Links</span>

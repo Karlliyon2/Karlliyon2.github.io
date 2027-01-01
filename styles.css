@@ -1,5 +1,5 @@
 :root {
-  /* Creem-inspired warm paper + espresso ink + pastel tactile palette */
+  /* Warm alabaster paper + espresso ink + Zelda/Xbox Zonai palette */
   --bg: #F5F2EE;
   --card: #FAF9F7;
   --surface: #FFFFFF;
@@ -10,17 +10,17 @@
   --ink-muted: rgba(24, 22, 20, 0.52);
 
   /* Semantic pastel fills + darker tactile edges */
-  --lavender: #CBBFFD;
-  --lavender-edge: #8A73D6;
-  --lavender-text: #5E45B8;
-  --peach: #F6C39B;
-  --peach-edge: #B87D52;
-  --mint: #9BE0A7;
-  --mint-edge: #3B9A54;
-  --amber: #F4D572;
+  --lavender: #B9E9D2;
+  --lavender-edge: #388F67;
+  --lavender-text: #1B6B46;
+  --peach: #F7CF74;
+  --peach-edge: #B58425;
+  --mint: #BFE2FF;
+  --mint-edge: #3B74C4;
+  --amber: #F8DF8A;
   --amber-edge: #B68429;
-  --sky: #9CCAFB;
-  --sky-edge: #3B74D6;
+  --sky: #D5C9FA;
+  --sky-edge: #6E58C2;
 
   /* Dark showcase & footer bands */
   --dark-bg: #222325;
@@ -471,7 +471,7 @@ p {
   align-items: center;
 }
 
-/* Creem-style hero copy command pill */
+/* Hero copy command pill */
 .prompt-bar {
   width: 100%;
   max-width: 510px;

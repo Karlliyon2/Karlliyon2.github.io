@@ -5,15 +5,14 @@ window.SITE_CONFIG = {
   projectName: "TOTK Xbox UWP",
   devHandle: "karlliyon2",
   coDevHandle: "Co-Developer",
-  version: "v1.0.68.3 (.23)",
+  version: "v1.0.66.25-pre",
   releaseMode: "live", // "coming-soon" | "live"
-  targetHardware: "Xbox Series X Dev Mode (5,120 MiB Game Mode)",
+  targetHardware: "Xbox Series X Dev Mode (Game Mode)",
 
   // Replace placeholders once your new public accounts are created.
   links: {
     github: "https://github.com/karlliyon2/totk-xbox-uwp",
-    releases: "https://github.com/karlliyon2/totk-xbox-uwp/releases",
-    mesaPatches: "https://github.com/karlliyon2/totk-xbox-uwp/tree/main/patches/mesa",
+    releases: "https://github.com/karlliyon2/totk-xbox-uwp/releases/tag/v1.0.66.25-pre",
     upstream: "https://github.com/valentderah/totk-pc-recomp",
     youtube: "#",
     githubSponsors: "https://github.com/sponsors/karlliyon2",
@@ -29,8 +28,7 @@ window.SITE_CONFIG = {
     ltc: ""
   },
 
-  // Drop real 4K screenshots from Xbox into assets/ with these exact filenames.
-  // Until those files exist, the page renders clean technical preview frames.
+  // Real screenshots from Xbox Series X in assets/.
   media: {
     hero: "assets/hero.jpg",
     shots: [
