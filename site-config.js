@@ -4,13 +4,15 @@
 window.SITE_CONFIG = {
   projectName: "TOTK Xbox UWP",
   devHandle: "karlliyon2",
-  coDevHandle: "Co-Developer",
+  coDevHandle: "tainguyenn23",
   version: "v1.0.66.25-pre",
   releaseMode: "live", // "coming-soon" | "live"
   targetHardware: "Xbox Series X Dev Mode (Game Mode)",
 
   // Replace placeholders once your new public accounts are created.
   links: {
+    devProfile: "https://github.com/Karlliyon2",
+    coDevProfile: "https://github.com/tainguyenn23",
     github: "https://github.com/karlliyon2/totk-xbox-uwp",
     releases: "https://github.com/karlliyon2/totk-xbox-uwp/releases/tag/v1.0.66.25-pre",
     upstream: "https://github.com/valentderah/totk-pc-recomp",

@@ -88,7 +88,23 @@
     if (authors) {
       const dev = CFG.devHandle || "karlliyon2";
       const co = CFG.coDevHandle || "Co-Developer";
-      authors.textContent = dev + " & " + co;
+      const l = CFG.links || {};
+      authors.textContent = "";
+      const appendAuthor = (label, url) => {
+        if (url && url !== "#") {
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = label;
+          authors.appendChild(a);
+        } else {
+          authors.appendChild(document.createTextNode(label));
+        }
+      };
+      appendAuthor(dev, l.devProfile);
+      authors.appendChild(document.createTextNode(" & "));
+      appendAuthor(co, l.coDevProfile);
     }
 
     const aclText = CFG.usbAclCommand || 'icacls "<USB_DRIVE>:\\totk_data" /grant "*S-1-15-2-1:(OI)(CI)(RX)" /T';
